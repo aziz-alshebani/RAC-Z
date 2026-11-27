@@ -1,0 +1,4 @@
+444.namd-120B exit=0 wall=7s
+445.gobmk-17B exit=0 wall=11s
+473.astar-153B exit=0 wall=7s
+605.mcf_s-1536B exit=0 wall=19s

@@ -1,0 +1,186 @@
+"""Phase B P1: unit checks of RAC-RG from the logs of scripts/run_p1.sh -> docs/unit_test_rac_rg.md.
+
+U1 equivalence: rac_rg with K=1 (modes rank, ts, norm) vs rac, same seed, on the synthetic smoke trace
+   (500K, 2M) and astar (1M, 10M). Logs are compared line by line after removing only what may differ:
+   the "(Simulation time: ...)" wall-clock text, the "RAC_RG" lines and the footer lines policy/rac_mode/wall_clock_s.
+U2 invariants on every rac_rg log: rule 8 valid (exit 0, so the "hit => valid block" assertion never fired),
+   valid_lines <= 32768, case3 + case4 = random_evictions = sum of the victim-rank histogram;
+   on the warmup-0 runs (counters then cover exactly the ROI): case1+case2+case3+case4 = LLC TOTAL MISS.
+U3 behaviour: astar (1M, 100M) = Config R, mode rank: mean victim rank strictly increases with K (1 < 2 < 4 < 8).
+   (Manager decision after P1: replaces the original point astar (1M, 10M), which has no random evictions.)
+U2 sum-cases rule (RG5): with warmup 0, miss - sum(cases) must be 0 or equal to unmodified rac's gap on the same point.
+Exit code 1 if any check fails.
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from logcheck import check_log  # noqa: E402
+
+RAW = Path("results/raw")
+OUT = Path("docs/unit_test_rac_rg.md")
+CAP = 32768
+SYN = ("synth_hotset", 500000, 2000000)
+AST = ("473.astar-153B", 1000000, 10000000)
+AR = ("473.astar-153B", 1000000, 100000000)  # supplementary: Config R astar
+U2_W0 = [("synth_hotset", 0, 2000000), ("473.astar-153B", 0, 10000000)]
+
+
+def log(pol, t, w, s, seed=1):
+    return RAW / f"run_{pol}_seed{seed}_{t}_w{w}_s{s}.log"
+
+
+def norm_lines(path):
+    out = []
+    for line in path.read_text(errors="replace").splitlines():
+        if "RAC_RG" in line or re.match(r"# (policy|rac_mode|wall_clock_s)", line):
+            continue
+        out.append(re.sub(r"\(Simulation time: [^)]*\)", "", line))
+    return out
+
+
+def stats(path):
+    txt = path.read_text(errors="replace")
+    d = {}
+    m = re.search(r"LLC TOTAL\s+ACCESS:\s+(\d+) HIT:\s+(\d+) MISS:\s+(\d+)", txt)
+    d["acc"], d["hit"], d["miss"] = map(int, m.groups())
+    d["ipc"] = float(re.search(r"^CPU 0 cumulative IPC: ([\d.]+)", txt, re.M).group(1))
+    m = re.search(r"RAC_STATS (.*)", txt)
+    kv = m.group(1).split()
+    d.update({kv[i]: int(kv[i + 1]) for i in range(0, len(kv), 2)})
+    m = re.search(r"RAC_RG_STATS K (\d+) mode (\w+) mean_victim_rank ([\d.e+-]+) hist((?: \d+){32})", txt)
+    if m:
+        d["K"], d["mode"], d["mvr"] = int(m.group(1)), m.group(2), float(m.group(3))
+        d["hist"] = list(map(int, m.group(4).split()))
+    return d
+
+
+def rac_gap(p):
+    """miss - sum(cases) of unmodified rac (seed 1) on the same point as rac_rg log p, or None."""
+    m = re.search(r"_seed1_(.+)_w(\d+)_s(\d+)\.log$", p.name)
+    r = log("rac", m.group(1), m.group(2), m.group(3))
+    if not r.exists():
+        return None
+    rs = stats(r)
+    return rs["miss"] - sum(rs[f"case{i}"] for i in range(1, 5))
+
+
+def u1_rows(md, points):
+    ok_all = True
+    for t, w, s in points:
+        ref = log("rac", t, w, s)
+        rs = stats(ref)
+        md.append(f"| {t} ({w:,}, {s:,}) | rac | {check_log(ref)[0]} | {rs['ipc']} | {rs['acc']:,} | {rs['hit']:,} | "
+                  f"{rs['miss']:,} | {rs['random_evictions']:,} | (reference) | |")
+        for mode in ("rank", "ts", "norm"):
+            p = log(f"rac_rg_{mode}_k1", t, w, s)
+            st = stats(p)
+            a, b = norm_lines(ref), norm_lines(p)
+            same = a == b
+            if not same:
+                diff = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+                print(f"U1 DIFF {p.name} line {diff}: {a[diff] if diff < len(a) else '<eof>'} | "
+                      f"{b[diff] if diff < len(b) else '<eof>'}")
+            ok = same and check_log(p)[0]
+            ok_all &= ok
+            md.append(f"| {t} ({w:,}, {s:,}) | rac_rg {mode} K=1 | {check_log(p)[0]} | {st['ipc']} | {st['acc']:,} | "
+                      f"{st['hit']:,} | {st['miss']:,} | {st['random_evictions']:,} | "
+                      f"{'IDENTICAL' if same else 'DIFFERENT'} ({len(b)} lines) | {'PASS' if ok else 'FAIL'} |")
+
+    return ok_all
+
+
+def u3_rows(md, point):
+    md += ["| K | Valid | mean victim rank | random evictions | IPC | LLC hit rate |", "|---|---|---|---|---|---|"]
+    mvr = []
+    for k in (1, 2, 4, 8):
+        p = log(f"rac_rg_rank_k{k}", *point)
+        st = stats(p)
+        mvr.append(st["mvr"])
+        md.append(f"| {k} | {check_log(p)[0]} | {st['mvr']:.4f} | {st['random_evictions']:,} | {st['ipc']} | "
+                  f"{100 * st['hit'] / st['acc']:.2f}% |")
+    inc = all(a < b for a, b in zip(mvr, mvr[1:]))
+    md += ["", f"Strictly increasing: **{'PASS' if inc else 'FAIL'}**", ""]
+    return inc
+
+
+def main():
+    ok_all = True
+    md = ["# Unit checks of RAC-RG (Phase B, P1)", "",
+          "Generated by `scripts/p1_check.py` from the logs of `scripts/run_p1.sh` (`results/raw/run_*`). Seed 1.",
+          "Binary `champsim_rac_rg` (`src/rac_rg/rac_rg.cc`), compared with `champsim_rac` (`src/rac/rac.cc`).", ""]
+
+    md += ["## U1 — equivalence with RAC at K = 1", "",
+           "Whole logs compared line by line; removed before comparing: the `(Simulation time: …)` text, `RAC_RG` "
+           "lines, and the footer lines `# policy`, `# rac_mode`, `# wall_clock_s`.", "",
+           "| Trace (warmup, sim) | Run | Valid | IPC | LLC acc | LLC hit | LLC miss | random evictions | Log identical to rac | PASS |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    ok_all &= u1_rows(md, (SYN, AST))
+    md.append("")
+
+    md += ["## U2 — invariants on every rac_rg log", "",
+           "Valid = rule 8 (`scripts/logcheck.py`) and exit code 0; every hit asserts that the block is valid "
+           "(AS10), so an assertion would abort the run with a non-zero exit code. `sum cases = miss` is checked "
+           "only on warmup-0 runs, where the RAC counters and the LLC statistics cover the same instructions.", "",
+           "| Log | Valid | valid_lines | ≤ 32768 | case1 | case2 | case3 | case4 | random evictions | case3+case4 = rand. ev. "
+           "| hist sum = rand. ev. | LLC miss | miss − sum cases | gap 0 or = rac gap (RG5) | PASS |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for p in sorted(RAW.glob("run_rac_rg_*_seed1_*.log")):
+        if not any(f"_{t}_w{w}_s{s}." in p.name for t, w, s in [SYN, AST, AR] + U2_W0):
+            continue
+        st = stats(p)
+        v = check_log(p)[0]
+        c = [st[f"case{i}"] for i in range(1, 5)]
+        w0 = "_w0_" in p.name
+        chk = [v, st["valid_lines"] <= CAP, c[2] + c[3] == st["random_evictions"],
+               sum(st["hist"]) == st["random_evictions"]]
+        if w0:
+            gap = st["miss"] - sum(c)
+            chk.append(gap == 0 or gap == rac_gap(p))
+        ok = all(chk)
+        ok_all &= ok
+        md.append(f"| {p.name} | {v} | {st['valid_lines']:,} | {chk[1]} | {c[0]:,} | {c[1]:,} | {c[2]:,} | {c[3]:,} | "
+                  f"{st['random_evictions']:,} | {chk[2]} | {chk[3]} | {st['miss']:,} | {(st['miss'] - sum(c)) if w0 else 'n/a'} | "
+                  f"{chk[4] if w0 else 'n/a (warmup)'} | {'PASS' if ok else 'FAIL'} |")
+    md.append("")
+    for t, w, s_ in U2_W0:
+        r = log("rac", t, w, s_)
+        if r.exists():
+            rs = stats(r)
+            gap = rs["miss"] - sum(rs[f"case{i}"] for i in range(1, 5))
+            md.append(f"Reference, unmodified `rac` on {t} ({w}, {s_:,}): LLC miss {rs['miss']:,}, sum cases "
+                      f"{rs['miss'] - gap:,}, miss − sum cases = **{gap}** (valid {check_log(r)[0]}).")
+    md += ["", "A small positive `miss − sum cases` with warmup 0 also occurs in unmodified `rac`, so it is not specific "
+           "to RAC-RG. It is consistent with misses that are counted but still outstanding (not yet filled) when the "
+           "simulation stops (not verified; the T3 directed traces showed no gap). Manager decision (RG5): the gap is accepted when it equals unmodified rac's gap on the same point.", ""]
+
+    md += ["## U3 — mean victim rank increases with K (astar, 1M warmup + 100M sim = Config R, mode rank)", "",
+           "Victim rank = LRU position of the evicted line's tag in its own tag set (0 = MRU … 31 = LRU); "
+           "mean over all random evictions of the run (warmup + sim). Manager decision after P1: this point "
+           "replaces astar (1M, 10M), where the data store never fills (table below, kept for the record).", ""]
+    ok_all &= u3_rows(md, AR)
+    md += ["### Original point astar (1M, 10M) — replaced (0 random evictions)", ""]
+    u3_rows(md, AST)
+
+    sup = True
+    md += ["## Supplementary (not part of the specified checks)", "",
+           "Because astar (1M, 10M) has no random evictions, U1 there does not exercise the changed code. U1 was "
+           "repeated where random evictions occur, and U3 also on the synthetic trace.", "",
+           "### U1-S — equivalence at K = 1 on astar (1M, 100M) = Config R (rac log from T6)", "",
+           "| Trace (warmup, sim) | Run | Valid | IPC | LLC acc | LLC hit | LLC miss | random evictions | Log identical to rac | PASS |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    sup &= u1_rows(md, (AR,))
+    md += ["### U3-S — mean victim rank vs K on the synthetic trace (500K, 2M)", ""]
+    sup &= u3_rows(md, SYN)
+    md += [f"Supplementary checks: **{'ALL PASS' if sup else 'FAIL'}** "
+           "(U2 above also covers the supplementary logs).", ""]
+
+    md += [f"## Result of the specified checks (U1, U2, U3): **{'ALL PASS' if ok_all else 'FAIL'}**", ""]
+    OUT.write_text("\n".join(md))
+    print("\n".join(md))
+    sys.exit(0 if ok_all else 1)
+
+
+if __name__ == "__main__":
+    main()

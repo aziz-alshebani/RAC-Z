@@ -1,0 +1,8 @@
+02:41:54 done 445.gobmk-17B w=0 s=2000000 exit=0 wall=11s
+02:42:03 done 445.gobmk-17B w=0 s=3000000 exit=0 wall=17s
+02:42:20 done 445.gobmk-17B w=0 s=5000000 exit=0 wall=31s
+02:42:45 done 445.gobmk-17B w=10000000 s=2000000 exit=0 wall=49s
+02:42:58 done 445.gobmk-17B w=10000000 s=3000000 exit=0 wall=53s
+02:43:18 done 445.gobmk-17B w=10000000 s=5000000 exit=0 wall=58s
+02:47:14 done speed lru exit=0 wall=236s
+02:47:28 done speed rac exit=0 wall=247s

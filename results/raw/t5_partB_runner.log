@@ -1,0 +1,80 @@
+21:05:38 done 605.mcf_s-1536B w=1000000 s=200000000 exit=0 wall=8004s
+21:08:01 done 605.mcf_s-1536B w=10000000 s=200000000 exit=0 wall=8150s
+21:12:19 done 605.mcf_s-1536B w=50000000 s=200000000 exit=0 wall=8411s
+22:11:36 done 605.mcf_s-1536B w=50000000 s=100000000 exit=0 wall=3815s
+22:13:36 done 605.mcf_s-1536B w=10000000 s=100000000 exit=0 wall=3675s
+23:07:47 done 605.mcf_s-1536B w=0 s=200000000 exit=0 wall=7328s
+23:12:12 done 605.mcf_s-1536B w=1000000 s=100000000 exit=0 wall=3635s
+23:13:56 done 605.mcf_s-1536B w=0 s=100000000 exit=0 wall=3619s
+23:38:22 done 605.mcf_s-1536B w=50000000 s=50000000 exit=0 wall=1834s
+23:39:36 done 605.mcf_s-1536B w=10000000 s=50000000 exit=0 wall=1643s
+23:40:21 done 605.mcf_s-1536B w=1000000 s=50000000 exit=0 wall=1584s
+00:02:28 done 605.mcf_s-1536B w=0 s=50000000 exit=0 wall=1444s
+00:03:22 done 473.astar-153B w=50000000 s=200000000 exit=0 wall=1424s
+00:04:41 done 445.gobmk-17B w=50000000 s=200000000 exit=0 wall=1460s
+00:24:24 done 473.astar-153B w=10000000 s=200000000 exit=0 wall=1315s
+00:27:14 done 445.gobmk-17B w=10000000 s=200000000 exit=0 wall=1430s
+00:27:22 done 473.astar-153B w=1000000 s=200000000 exit=0 wall=1360s
+00:48:53 done 445.gobmk-17B w=1000000 s=200000000 exit=0 wall=1468s
+00:49:53 done 473.astar-153B w=0 s=200000000 exit=0 wall=1357s
+00:50:43 done 445.gobmk-17B w=0 s=200000000 exit=0 wall=1400s
+01:03:36 done 444.namd-120B w=10000000 s=200000000 exit=0 wall=822s
+01:04:01 done 444.namd-120B w=1000000 s=200000000 exit=0 wall=798s
+01:04:57 done 444.namd-120B w=50000000 s=200000000 exit=0 wall=962s
+01:19:56 done 473.astar-153B w=50000000 s=100000000 exit=0 wall=954s
+01:20:27 done 444.namd-120B w=0 s=200000000 exit=0 wall=1011s
+01:22:01 done 445.gobmk-17B w=50000000 s=100000000 exit=0 wall=1022s
+01:32:00 done 444.namd-120B w=50000000 s=100000000 exit=0 wall=723s
+01:33:32 done 473.astar-153B w=10000000 s=100000000 exit=0 wall=784s
+01:35:21 done 445.gobmk-17B w=10000000 s=100000000 exit=0 wall=799s
+01:44:37 done 473.astar-153B w=1000000 s=100000000 exit=0 wall=757s
+01:46:38 done 445.gobmk-17B w=1000000 s=100000000 exit=0 wall=784s
+01:47:28 done 473.astar-153B w=0 s=100000000 exit=0 wall=726s
+01:56:02 done 444.namd-120B w=10000000 s=100000000 exit=0 wall=563s
+01:56:54 done 605.mcf_s-1536B w=50000000 s=10000000 exit=0 wall=564s
+01:57:48 done 445.gobmk-17B w=0 s=100000000 exit=0 wall=789s
+02:05:58 done 444.namd-120B w=1000000 s=100000000 exit=0 wall=490s
+02:06:16 done 473.astar-153B w=50000000 s=50000000 exit=0 wall=613s
+skip 605.mcf_s-1536B:10000000:10000000 (valid log exists)
+02:07:11 done 445.gobmk-17B w=50000000 s=50000000 exit=0 wall=616s
+02:14:04 done 444.namd-120B w=50000000 s=50000000 exit=0 wall=468s
+02:14:25 done 473.astar-153B w=10000000 s=50000000 exit=0 wall=433s
+skip 605.mcf_s-1536B:0:10000000 (valid log exists)
+02:14:29 done 444.namd-120B w=0 s=100000000 exit=0 wall=510s
+02:20:31 done 605.mcf_s-1536B w=1000000 s=10000000 exit=0 wall=366s
+02:21:04 done 445.gobmk-17B w=10000000 s=50000000 exit=0 wall=420s
+02:21:11 done 473.astar-153B w=1000000 s=50000000 exit=0 wall=401s
+02:27:00 done 473.astar-153B w=0 s=50000000 exit=0 wall=355s
+02:27:24 done 445.gobmk-17B w=1000000 s=50000000 exit=0 wall=412s
+02:28:05 done 445.gobmk-17B w=0 s=50000000 exit=0 wall=413s
+02:31:08 done 444.namd-120B w=10000000 s=50000000 exit=0 wall=246s
+02:31:29 done 473.astar-153B w=50000000 s=10000000 exit=0 wall=244s
+02:32:10 done 445.gobmk-17B w=50000000 s=10000000 exit=0 wall=243s
+02:34:26 done 444.namd-120B w=1000000 s=50000000 exit=0 wall=198s
+02:34:48 done 444.namd-120B w=50000000 s=10000000 exit=0 wall=198s
+02:35:29 done 444.namd-120B w=0 s=50000000 exit=0 wall=197s
+02:37:49 done 473.astar-153B w=50000000 s=1000000 exit=0 wall=180s
+02:37:50 done 605.mcf_s-1536B w=50000000 s=1000000 exit=0 wall=202s
+skip 473.astar-153B:10000000:10000000 (valid log exists)
+skip 445.gobmk-17B:10000000:10000000 (valid log exists)
+skip 444.namd-120B:10000000:10000000 (valid log exists)
+02:38:41 done 445.gobmk-17B w=50000000 s=1000000 exit=0 wall=191s
+02:38:55 done 605.mcf_s-1536B w=10000000 s=1000000 exit=0 wall=62s
+skip 473.astar-153B:0:10000000 (valid log exists)
+skip 445.gobmk-17B:0:10000000 (valid log exists)
+02:39:49 done 473.astar-153B w=1000000 s=10000000 exit=0 wall=67s
+skip 444.namd-120B:0:10000000 (valid log exists)
+02:40:02 done 445.gobmk-17B w=1000000 s=10000000 exit=0 wall=66s
+02:40:31 done 444.namd-120B w=50000000 s=1000000 exit=0 wall=161s
+02:40:34 done 444.namd-120B w=1000000 s=10000000 exit=0 wall=43s
+02:40:44 done 473.astar-153B w=10000000 s=1000000 exit=0 wall=42s
+02:41:09 done 444.namd-120B w=10000000 s=1000000 exit=0 wall=35s
+02:41:14 done 445.gobmk-17B w=10000000 s=1000000 exit=0 wall=43s
+02:41:14 done 605.mcf_s-1536B w=1000000 s=1000000 exit=0 wall=29s
+02:41:25 done 473.astar-153B w=1000000 s=1000000 exit=0 wall=9s
+02:41:26 done 605.mcf_s-1536B w=0 s=1000000 exit=0 wall=15s
+02:41:29 done 445.gobmk-17B w=1000000 s=1000000 exit=0 wall=10s
+02:41:32 done 444.namd-120B w=1000000 s=1000000 exit=0 wall=6s
+02:41:35 done 473.astar-153B w=0 s=1000000 exit=0 wall=6s
+02:41:37 done 445.gobmk-17B w=0 s=1000000 exit=0 wall=5s
+02:41:38 done 444.namd-120B w=0 s=1000000 exit=0 wall=3s

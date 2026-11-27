@@ -1,0 +1,6 @@
+champsim/
+traces/
+*.champsimtrace*
+__pycache__/
+.venv/
+.env

@@ -1,0 +1,8 @@
+18:44:21 done 445.gobmk-17B w=0 s=10000000 exit=0 wall=78s
+18:47:10 done 445.gobmk-17B w=10000000 s=10000000 exit=0 wall=168s
+18:48:42 done 473.astar-153B w=0 s=10000000 exit=0 wall=91s
+18:49:03 done 605.mcf_s-1536B w=0 s=10000000 exit=0 wall=366s
+18:50:06 done 444.namd-120B w=0 s=10000000 exit=0 wall=62s
+18:50:25 done 605.mcf_s-1536B w=10000000 s=10000000 exit=0 wall=445s
+18:50:38 done 473.astar-153B w=10000000 s=10000000 exit=0 wall=115s
+18:51:33 done 444.namd-120B w=10000000 s=10000000 exit=0 wall=85s

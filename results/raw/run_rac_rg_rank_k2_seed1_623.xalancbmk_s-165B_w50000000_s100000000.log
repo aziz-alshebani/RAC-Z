@@ -1,0 +1,120 @@
+WARNING: physical memory size is smaller than virtual memory size.
+
+*** ChampSim Multicore Out-of-Order Simulator ***
+Warmup Instructions: 50000000
+Simulation Instructions: 100000000
+Number of CPUs: 1
+Page size: 4096
+
+LLC RAC: tag store 2048x32, data store 2048x16 (32768 lines), seed 1
+LLC RAC_RG: K 2 mode rank nocap 0
+Off-chip DRAM Size: 4 GiB Channels: 1 Width: 64-bit Data Race: 3200 MT/s
+Heartbeat CPU 0 instructions: 10000002 cycles: 2500044 heartbeat IPC: 4 cumulative IPC: 4 (Simulation time: 00 hr 00 min 41 sec)
+Heartbeat CPU 0 instructions: 20000002 cycles: 5000044 heartbeat IPC: 4 cumulative IPC: 4 (Simulation time: 00 hr 01 min 17 sec)
+Heartbeat CPU 0 instructions: 30000002 cycles: 7500044 heartbeat IPC: 4 cumulative IPC: 4 (Simulation time: 00 hr 01 min 56 sec)
+Heartbeat CPU 0 instructions: 40000002 cycles: 10000044 heartbeat IPC: 4 cumulative IPC: 4 (Simulation time: 00 hr 02 min 40 sec)
+Heartbeat CPU 0 instructions: 50000002 cycles: 12500044 heartbeat IPC: 4 cumulative IPC: 4 (Simulation time: 00 hr 03 min 23 sec)
+Warmup finished CPU 0 instructions: 50000002 cycles: 12500045 cumulative IPC: 4 (Simulation time: 00 hr 03 min 23 sec)
+Warmup complete CPU 0 instructions: 50000002 cycles: 12500045 cumulative IPC: 4 (Simulation time: 00 hr 03 min 23 sec)
+Heartbeat CPU 0 instructions: 60000000 cycles: 19122223 heartbeat IPC: 1.51 cumulative IPC: 1.51 (Simulation time: 00 hr 04 min 28 sec)
+Heartbeat CPU 0 instructions: 70000001 cycles: 25754355 heartbeat IPC: 1.508 cumulative IPC: 1.509 (Simulation time: 00 hr 05 min 41 sec)
+Heartbeat CPU 0 instructions: 80000001 cycles: 32401401 heartbeat IPC: 1.504 cumulative IPC: 1.507 (Simulation time: 00 hr 06 min 56 sec)
+Heartbeat CPU 0 instructions: 90000000 cycles: 39058790 heartbeat IPC: 1.502 cumulative IPC: 1.506 (Simulation time: 00 hr 08 min 06 sec)
+Heartbeat CPU 0 instructions: 100000001 cycles: 45728409 heartbeat IPC: 1.499 cumulative IPC: 1.505 (Simulation time: 00 hr 09 min 22 sec)
+Heartbeat CPU 0 instructions: 110000002 cycles: 52419148 heartbeat IPC: 1.495 cumulative IPC: 1.503 (Simulation time: 00 hr 10 min 52 sec)
+Heartbeat CPU 0 instructions: 120000002 cycles: 59125142 heartbeat IPC: 1.491 cumulative IPC: 1.501 (Simulation time: 00 hr 12 min 17 sec)
+Heartbeat CPU 0 instructions: 130000003 cycles: 65838773 heartbeat IPC: 1.49 cumulative IPC: 1.5 (Simulation time: 00 hr 13 min 28 sec)
+Heartbeat CPU 0 instructions: 140000001 cycles: 72571644 heartbeat IPC: 1.485 cumulative IPC: 1.498 (Simulation time: 00 hr 14 min 33 sec)
+Heartbeat CPU 0 instructions: 150000002 cycles: 79299743 heartbeat IPC: 1.486 cumulative IPC: 1.497 (Simulation time: 00 hr 15 min 25 sec)
+Simulation finished CPU 0 instructions: 100000000 cycles: 66799699 cumulative IPC: 1.497 (Simulation time: 00 hr 15 min 25 sec)
+Simulation complete CPU 0 instructions: 100000000 cycles: 66799699 cumulative IPC: 1.497 (Simulation time: 00 hr 15 min 25 sec)
+
+ChampSim completed all CPUs
+
+=== Simulation ===
+CPU 0 runs traces/623.xalancbmk_s-165B.champsimtrace.xz
+Region of Interest Statistics
+
+CPU 0 cumulative IPC: 1.497 instructions: 100000000 cycles: 66799699
+CPU 0 Branch Prediction Accuracy: 96.52% MPKI: 9.704 Average ROB Occupancy at Mispredict: 56.36
+Branch type MPKI
+BRANCH_DIRECT_JUMP: 0
+BRANCH_INDIRECT: 0
+BRANCH_CONDITIONAL: 9.7
+BRANCH_DIRECT_CALL: 0
+BRANCH_INDIRECT_CALL: 0
+BRANCH_RETURN: 0
+
+LLC TOTAL        ACCESS:    1902653 HIT:    1569231 MISS:     333422
+LLC LOAD         ACCESS:    1901213 HIT:    1568283 MISS:     332930
+LLC RFO          ACCESS:        559 HIT:        180 MISS:        379
+LLC PREFETCH     ACCESS:          0 HIT:          0 MISS:          0
+LLC WRITE        ACCESS:        764 HIT:        758 MISS:          6
+LLC TRANSLATION  ACCESS:        117 HIT:         10 MISS:        107
+LLC PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
+LLC AVERAGE MISS LATENCY: 16.28 cycles
+cpu0_DTLB TOTAL        ACCESS:   24306709 HIT:   24176564 MISS:     130145
+cpu0_DTLB LOAD         ACCESS:   24306709 HIT:   24176564 MISS:     130145
+cpu0_DTLB RFO          ACCESS:          0 HIT:          0 MISS:          0
+cpu0_DTLB PREFETCH     ACCESS:          0 HIT:          0 MISS:          0
+cpu0_DTLB WRITE        ACCESS:          0 HIT:          0 MISS:          0
+cpu0_DTLB TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0
+cpu0_DTLB PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
+cpu0_DTLB AVERAGE MISS LATENCY: 0.004974 cycles
+cpu0_ITLB TOTAL        ACCESS:          0 HIT:          0 MISS:          0
+cpu0_ITLB LOAD         ACCESS:          0 HIT:          0 MISS:          0
+cpu0_ITLB RFO          ACCESS:          0 HIT:          0 MISS:          0
+cpu0_ITLB PREFETCH     ACCESS:          0 HIT:          0 MISS:          0
+cpu0_ITLB WRITE        ACCESS:          0 HIT:          0 MISS:          0
+cpu0_ITLB TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0
+cpu0_ITLB PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
+cpu0_ITLB AVERAGE MISS LATENCY: -nan cycles
+cpu0_L1D TOTAL        ACCESS:   28494528 HIT:   21549055 MISS:    6945473
+cpu0_L1D LOAD         ACCESS:   27182020 HIT:   20240215 MISS:    6941805
+cpu0_L1D RFO          ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L1D PREFETCH     ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L1D WRITE        ACCESS:    1312390 HIT:    1308840 MISS:       3550
+cpu0_L1D TRANSLATION  ACCESS:        118 HIT:          0 MISS:        118
+cpu0_L1D PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
+cpu0_L1D AVERAGE MISS LATENCY: 3.694 cycles
+cpu0_L1I TOTAL        ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L1I LOAD         ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L1I RFO          ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L1I PREFETCH     ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L1I WRITE        ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L1I TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L1I PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
+cpu0_L1I AVERAGE MISS LATENCY: -nan cycles
+cpu0_L2C TOTAL        ACCESS:    1903088 HIT:       1199 MISS:    1901889
+cpu0_L2C LOAD         ACCESS:    1901648 HIT:        435 MISS:    1901213
+cpu0_L2C RFO          ACCESS:        559 HIT:          0 MISS:        559
+cpu0_L2C PREFETCH     ACCESS:          0 HIT:          0 MISS:          0
+cpu0_L2C WRITE        ACCESS:        764 HIT:        764 MISS:          0
+cpu0_L2C TRANSLATION  ACCESS:        117 HIT:          0 MISS:        117
+cpu0_L2C PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
+cpu0_L2C AVERAGE MISS LATENCY: 5.331e+04 cycles
+cpu0_STLB TOTAL        ACCESS:      35240 HIT:      35122 MISS:        118
+cpu0_STLB LOAD         ACCESS:      35240 HIT:      35122 MISS:        118
+cpu0_STLB RFO          ACCESS:          0 HIT:          0 MISS:          0
+cpu0_STLB PREFETCH     ACCESS:          0 HIT:          0 MISS:          0
+cpu0_STLB WRITE        ACCESS:          0 HIT:          0 MISS:          0
+cpu0_STLB TRANSLATION  ACCESS:          0 HIT:          0 MISS:          0
+cpu0_STLB PREFETCH REQUESTED:          0 ISSUED:          0 USEFUL:          0 USELESS:          0
+cpu0_STLB AVERAGE MISS LATENCY: 1.613 cycles
+
+DRAM Statistics
+
+Channel 0 RQ ROW_BUFFER_HIT:     295490
+  ROW_BUFFER_MISS:      37926
+ AVG DBUS CONGESTED CYCLE: 3.432
+WQ ROW_BUFFER_HIT: Channel 0 
+  ROW_BUFFER_MISS:          9
+  FULL:        148
+LLC RAC_STATS case1 32768 case2 0 case3 481229 case4 0 random_evictions 481229 random_dirty 228 dropped_wb 0 valid_lines 32768
+LLC RAC_RG_STATS K 2 mode rank mean_victim_rank 10.2735 hist 1919 5615 9594 13102 16937 20580 24222 28167 32210 35345 39120 43233 46765 48885 47099 37533 21823 7674 1331 75 0 0 0 0 0 0 0 0 0 0 0 0 case1 32768 case2 0 case3 481229 case4 0 random_evictions 481229 random_dirty 228 dropped_wb 0 valid_lines 32768
+# policy rac_rg_rank_k2
+# rac_seed 1
+# rac_mode rank rac_k 2 rac_nocap 0
+# champsim_commit 2bba2bd44e32fdeeb030ceded02a97ce9273ff91
+# exit_code 0
+# wall_clock_s 925

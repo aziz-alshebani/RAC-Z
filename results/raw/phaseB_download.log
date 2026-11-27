@@ -1,0 +1,17 @@
+2026-11-14_18:54:54 start 623.xalancbmk_s-165B size=143206804 free=14167031808
+623.xalancbmk_s-165B.champsimtrace.xz OK size=143206804 download_s=2313
+2026-11-14_19:33:32 start 429.mcf-217B size=220147452 free=14091567104
+429.mcf-217B.champsimtrace.xz OK size=220147452 download_s=1439
+2026-11-14_19:57:34 start 462.libquantum-1343B size=252041196 free=13860077568
+462.libquantum-1343B.champsimtrace.xz OK size=252041196 download_s=745
+2026-11-14_20:10:02 start 459.GemsFDTD-765B size=416625180 free=13622169600
+459.GemsFDTD-765B.champsimtrace.xz OK size=416625180 download_s=1600
+2026-11-14_20:36:45 start 433.milc-274B size=525422632 free=13185941504
+433.milc-274B.champsimtrace.xz OK size=525422632 download_s=9596
+2026-11-14_23:16:46 start 482.sphinx3-234B size=544066148 free=12296732672
+482.sphinx3-234B.champsimtrace.xz OK size=544066148 download_s=51967
+2026-11-15_13:42:57 start 450.soplex-92B size=587903660 free=11161985024
+450.soplex-92B.champsimtrace.xz OK size=587903660 download_s=257
+2026-11-15_13:47:17 start 470.lbm-1274B size=693803204 free=13332684800
+470.lbm-1274B.champsimtrace.xz OK size=693803204 download_s=23164
+2026-11-15_20:13:22 all done
